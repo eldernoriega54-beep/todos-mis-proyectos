@@ -303,11 +303,43 @@ const projects = [
       hardware: "Navegador web (reproducción HTML5 directa).",
       software: "CapCut, FFmpeg, H.264 Codec."
     }
+  },
+  {
+    id: "inventario-convergencia",
+    category: "web",
+    folder: "carpeta temporal de nuevos archivos sin compresion/sistema de inventarios de la red de convergencia juvenil",
+    title: "Sistema de Inventarios - Red de Convergencia Juvenil",
+    badge: "Proyecto Comunidad & App Android",
+    isAward: false,
+    isConfidential: false,
+    thumbnail: "assets/thumbnails/inventario-red-convergencia.jpeg",
+    shortDesc: "Sistema móvil para controlar, identificar y organizar los bienes y recursos de la junta directiva. Incluye APK, registro en Excel y etiquetas imprimibles.",
+    tags: ["Android APK", "Inventario", "Excel", "Etiquetas PDF", "Jóvenes en Acción"],
+    details: {
+      subtitle: "Control práctico de activos para una organización juvenil",
+      context: "Proyecto desarrollado para la Red de Convergencia Juvenil y la junta directiva de Jóvenes en Acción.",
+      architecture: [
+        "Aplicación Android instalada mediante APK para consulta y gestión de inventario.",
+        "Registro tabular en Excel con identificación de bienes, responsables y organización de recursos.",
+        "Etiquetas imprimibles en PDF para marcar objetos físicos y facilitar su trazabilidad.",
+        "Catálogo gráfico de artículos con imágenes individuales de mesas, sillas, laptop, proyectores y herramientas."
+      ],
+      hardware: "Dispositivos Android y equipo de impresión.",
+      software: "App Android instalada mediante APK, Microsoft Excel y PDF."
+    }
   }
 ];
 
 // Lista de videos disponibles para reproducir directamente en la página
 const videoShowcaseList = [
+  {
+    title: "Publicidad de Evento de Cine",
+    file: "assets/publicidad/publicacion-evento-cine-red-convergencia-juvenil.jpeg",
+    type: "image",
+    badge: "Publicidad - Evento Comunitario",
+    desc: "Diseño publicitario para la promoción del evento de cine organizado por la Organización Red de Convergencia Juvenil.",
+    tags: ["Publicidad", "Diseño", "Cine", "Convergencia Juvenil"]
+  },
   {
     title: "Marketing Empresarial Cast Innovation",
     file: "11-produccion-audiovisual/0530.mp4",
@@ -363,6 +395,34 @@ const videoShowcaseList = [
     badge: "Producción & Montaje",
     desc: "Montaje audiovisual conmemorativo con animaciones, transiciones y sincronización musical para evento de cierre.",
     tags: ["Montaje", "Edición Dinámica", "CapCut"]
+  },
+  {
+    title: "Promoción Pastelería Geneviene",
+    file: "carpeta temporal de nuevos archivos sin compresion/video promocional de la empreresa pasteleria geneviene.mp4",
+    badge: "Nuevo - Marketing Comercial",
+    desc: "Promoción audiovisual creada para presentar productos y fortalecer la comunicación comercial de la pastelería Geneviene.",
+    tags: ["Marketing", "Publicidad", "Comercial"]
+  },
+  {
+    title: "Promoción Empresa Nivlita Alitas",
+    file: "carpeta temporal de nuevos archivos sin compresion/video promocioinal de la empresa nivlita alitas.mp4",
+    badge: "Nuevo - Marketing Comercial",
+    desc: "Video promocional desarrollado para destacar la identidad y oferta de la empresa Nivlita Alitas.",
+    tags: ["Marketing", "Restaurantes", "Promoción"]
+  },
+  {
+    title: "Evento Red de Convergencia Juvenil",
+    file: "carpeta temporal de nuevos archivos sin compresion/video promocional de evento organizasciones consejo noruego para refujiados y red de convergencia juvenil.mp4",
+    badge: "Nuevo - Evento Comunitario",
+    desc: "Cobertura promocional para un evento organizado junto al Consejo Noruego para Refugiados y la Red de Convergencia Juvenil.",
+    tags: ["Comunidad", "Evento", "Convergencia Juvenil"]
+  },
+  {
+    title: "Animación de Graduación Chevez",
+    file: "carpeta temporal de nuevos archivos sin compresion/animacion solositada por el eduardo hernandez chevez para su evento de graduacion.mp4",
+    badge: "Nuevo - Animación",
+    desc: "Animación solicitada para la celebración de graduación del CEMG Eduardo Hernández Chevez.",
+    tags: ["Animación", "Graduación", "CapCut"]
   }
 ];
 
@@ -448,13 +508,14 @@ function renderVideoShowcase() {
   videoShowcaseList.forEach((v) => {
     const card = document.createElement("div");
     card.className = "video-card";
-    card.innerHTML = `
-      <div class="video-player-wrapper">
-        <video controls preload="metadata">
+    const mediaMarkup = v.type === "image"
+      ? `<img class="showcase-image" src="${v.file}" alt="${v.title}" loading="lazy">`
+      : `<video controls preload="metadata">
           <source src="${v.file}" type="video/mp4">
           Tu navegador no soporta reproducción de video HTML5.
-        </video>
-      </div>
+        </video>`;
+    card.innerHTML = `
+      <div class="video-player-wrapper">${mediaMarkup}</div>
       <div class="video-card-body">
         <div class="video-badge">${ICONS.video} ${v.badge}</div>
         <h3 class="video-card-title">${v.title}</h3>
@@ -469,14 +530,15 @@ function renderVideoShowcase() {
 }
 
 function switchToMarketing() {
-  document.querySelectorAll(".pill").forEach(p => {
-    if (p.getAttribute("data-filter") === "marketing") {
+  document.querySelectorAll(".folder-card[data-filter]").forEach(p => {
+    if (p.dataset.filter === "marketing") {
       p.classList.add("active");
     } else {
       p.classList.remove("active");
     }
   });
   renderProjects("marketing");
+  updateWhatsAppCategory("Producción audiovisual");
   window.scrollTo({ top: document.getElementById("filterPillsContainer").offsetTop - 20, behavior: "smooth" });
 }
 
@@ -567,5 +629,53 @@ modal.addEventListener("click", (e) => {
   }
 });
 
-// Render inicial
-renderProjects();
+function updateWhatsAppCategory(category) {
+  const label = document.getElementById("whatsappCategory");
+  const button = document.getElementById("whatsappButton");
+  if (!label || !button) return;
+  label.textContent = category;
+  button.href = `https://wa.me/50497580983?text=${encodeURIComponent(`Hola Elder, me interesa conocer más sobre la categoría: ${category}.`)}`;
+}
+
+document.querySelectorAll(".folder-card[data-filter]").forEach(folder => {
+  folder.addEventListener("click", () => {
+    document.body.classList.remove("entry-mode");
+    document.body.classList.remove("folders-ready");
+    document.querySelectorAll(".folder-card").forEach(item => item.classList.remove("active"));
+    folder.classList.add("active");
+    const filter = folder.dataset.filter;
+    renderProjects(filter);
+    updateWhatsAppCategory(folder.dataset.category || "Todos los proyectos");
+    setTimeout(() => {
+      document.getElementById("profileDetails").scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  });
+});
+
+document.querySelectorAll(".folder-link").forEach(folder => {
+  folder.addEventListener("mouseenter", () => updateWhatsAppCategory(folder.dataset.category));
+  folder.addEventListener("focus", () => updateWhatsAppCategory(folder.dataset.category));
+});
+
+const welcomeUser = document.getElementById("welcomeUser");
+if (welcomeUser) {
+  const welcomeWords = ["elige una carpeta", "robotica", "inteligencia artificial", "sistemas web", "impresión 3D", "producción audiovisual"];
+  let welcomeIndex = 0;
+  setInterval(() => {
+    welcomeUser.classList.add("switching");
+    setTimeout(() => {
+      welcomeIndex = (welcomeIndex + 1) % welcomeWords.length;
+      welcomeUser.textContent = welcomeWords[welcomeIndex];
+      welcomeUser.classList.remove("switching");
+    }, 250);
+  }, 2600);
+}
+
+// Inicio: solo bienvenida y después las carpetas. El contenido aparece al elegir una categoría.
+container.style.display = "none";
+videoSection.style.display = "none";
+document.querySelectorAll(".folder-card").forEach(folder => folder.classList.remove("active"));
+
+setTimeout(() => {
+  document.body.classList.add("folders-ready");
+}, 1600);

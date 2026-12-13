@@ -34,3 +34,7 @@ node_modules/
 temp_backup/
 temp_restore/
 backups/
+
+# Local portfolio folders that must not be uploaded
+carpeta temporal de nuevos archivos sin compresion/
+copia de seguridad para restaurar/

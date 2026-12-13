@@ -4,20 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elder Adrián Noriega Ortiz | Portafolio de Proyectos Destacados</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261212c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="entry-mode">
 
   <!-- Encabezado / Hero -->
   <header class="hero">
     <div class="container hero-container">
-      <div class="hero-badge">
-        <svg class="icon-inline" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 12.75L4.76 11.8 12 7.87l7.24 3.93L12 15.75zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
-        Portafolio Profesional &amp; Técnico
+      <div class="welcome-stage" aria-label="Bienvenida">
+        <div class="hero-badge">
+          <svg class="icon-inline" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 12.75L4.76 11.8 12 7.87l7.24 3.93L12 15.75zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+          Portafolio Profesional &amp; Técnico
+        </div>
+        <p class="welcome-line">Bienvenido</p>
+        <div class="welcome-question" aria-live="polite">
+          <span>¿Qué te gustaría revisar?</span>
+          <strong id="welcomeUser">elige una carpeta</strong>
+        </div>
       </div>
+      <div class="profile-details" id="profileDetails">
       <h1 class="hero-title">Elder Adrián Noriega Ortiz</h1>
       <h2 class="hero-subtitle">Bachiller Técnico Profesional en Informática con orientación en Robótica</h2>
       
@@ -77,35 +85,44 @@
         </div>
       </div>
     </div>
+    </div>
   </header>
 
   <!-- Filtros de Proyectos -->
-  <section class="container filter-section">
-    <div class="filter-pills" id="filterPillsContainer">
-      <button class="pill active" data-filter="all">
-        <svg class="icon-inline" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        Todos los Proyectos
+  <section class="container folder-section" id="filterPillsContainer">
+    <div class="folder-intro">
+      <span>Elige una categoría</span>
+      <p>Pasa el cursor o toca una carpeta</p>
+    </div>
+    <div class="folder-rack" aria-label="Categorías del portafolio">
+      <button class="folder-card active" data-filter="all" data-category="Todos">
+        <span class="folder-preview"><span class="preview-window"></span><span class="preview-window"></span><span class="preview-window"></span></span>
+        <span class="folder-tab">Todos</span><span class="folder-name">Todos los proyectos</span>
       </button>
-      <button class="pill" data-filter="robotica">
-        <svg class="icon-inline" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
-        Robótica, IoT &amp; Hardware
+      <button class="folder-card" data-filter="robotica" data-category="Robótica y Hardware">
+        <span class="folder-preview"><span class="preview-chip"></span></span>
+        <span class="folder-tab">Hardware</span><span class="folder-name">Robótica e IoT</span>
       </button>
-      <button class="pill" data-filter="ia-soft">
-        <svg class="icon-inline" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-        IA &amp; Software Móvil
+      <button class="folder-card" data-filter="ia-soft" data-category="Inteligencia Artificial y Software">
+        <span class="folder-preview"><span class="preview-phone"></span></span>
+        <span class="folder-tab">IA + Apps</span><span class="folder-name">Software inteligente</span>
       </button>
-      <button class="pill" data-filter="web">
-        <svg class="icon-inline" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-        Desarrollo Web &amp; Biometría
+      <button class="folder-card" data-filter="web" data-category="Web y Sistemas">
+        <span class="folder-preview"><span class="preview-code">&lt;/&gt;</span></span>
+        <span class="folder-tab">Web</span><span class="folder-name">Sistemas y web</span>
       </button>
-      <button class="pill" data-filter="fabricacion">
-        <svg class="icon-inline" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg>
-        Impresión 3D &amp; Fabricación
+      <button class="folder-card" data-filter="fabricacion" data-category="Impresión 3D">
+        <span class="folder-preview"><span class="preview-cube"></span></span>
+        <span class="folder-tab">3D</span><span class="folder-name">Fabricación digital</span>
       </button>
-      <button class="pill" data-filter="marketing">
-        <svg class="icon-inline" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-        Marketing &amp; Animaciones Propias
+      <button class="folder-card" data-filter="marketing" data-category="Producción audiovisual">
+        <span class="folder-preview"><span class="preview-play"></span></span>
+        <span class="folder-tab">Media</span><span class="folder-name">Audio, video, marketing y publicidad</span>
       </button>
+      <a class="folder-card folder-link" href="acceso-a-mi-CV/Curriculum-Vitae-Elder-Adrian-Noriega-Ortiz.pdf" target="_blank" data-category="Mi currículum">
+        <span class="folder-preview"><span class="preview-cv">CV</span></span>
+        <span class="folder-tab">CV</span><span class="folder-name">Acceso a mi CV</span>
+      </a>
     </div>
   </section>
 
@@ -140,13 +157,18 @@
     </div>
   </div>
 
-  <footer class="footer">
+  <footer class="footer" id="siteFooter">
     <div class="container footer-content">
       <p>Portafolio Técnico Profesional de <strong>Elder Adrián Noriega Ortiz</strong> - 2026</p>
       <p class="footer-sub">Todos los derechos de código y desarrollo reservados | Repositorio Oficial: <a href="https://github.com/eldernoriega54-beep/todos-mis-proyectos">todos-mis-proyectos</a></p>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <a id="whatsappButton" class="whatsapp-float" href="https://wa.me/50497580983?text=Hola%20Elder,%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20todos%20los%20proyectos%20de%20tu%20portafolio." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0012.08 0C5.55 0 .17 5.38.17 12c0 2.11.55 4.17 1.6 5.99L.05 24l6.16-1.62A11.91 11.91 0 0012.08 24C18.61 24 24 18.62 24 12c0-3.2-1.25-6.21-3.48-8.52zM12.08 21.9a9.85 9.85 0 01-5.02-1.38l-.36-.21-3.66.96.98-3.57-.24-.37A9.79 9.79 0 012.27 12c0-5.41 4.4-9.81 9.81-9.81 2.62 0 5.08 1.02 6.93 2.88A9.74 9.74 0 0121.9 12c0 5.41-4.4 9.9-9.82 9.9zm5.38-7.36c-.29-.15-1.73-.85-2-.95-.27-.1-.47-.15-.67.15-.2.29-.77.95-.94 1.14-.17.2-.34.22-.63.07-.29-.15-1.24-.46-2.36-1.47-.87-.78-1.46-1.74-1.63-2.03-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.51-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.51.07-.78.37-.27.29-1.02 1-1.02 2.44s1.05 2.83 1.19 3.03c.15.2 2.06 3.15 4.99 4.42.7.3 1.24.48 1.66.61.7.22 1.33.19 1.83.12.56-.08 1.73-.71 1.97-1.39.24-.68.24-1.27.17-1.39-.07-.12-.27-.19-.56-.34z"/></svg>
+    <span>Me interesa: <strong id="whatsappCategory">Todos los proyectos</strong></span>
+  </a>
+
+  <script src="app.js?v=20261212c"></script>
 </body>
 </html>
