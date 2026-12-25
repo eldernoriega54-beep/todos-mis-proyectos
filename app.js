@@ -398,31 +398,38 @@ const videoShowcaseList = [
   },
   {
     title: "Promoción Pastelería Geneviene",
-    file: "carpeta temporal de nuevos archivos sin compresion/video promocional de la empreresa pasteleria geneviene.mp4",
+    file: "11-produccion-audiovisual/pasteleria-geneviene.mp4",
     badge: "Nuevo - Marketing Comercial",
     desc: "Promoción audiovisual creada para presentar productos y fortalecer la comunicación comercial de la pastelería Geneviene.",
     tags: ["Marketing", "Publicidad", "Comercial"]
   },
   {
     title: "Promoción Empresa Nivlita Alitas",
-    file: "carpeta temporal de nuevos archivos sin compresion/video promocioinal de la empresa nivlita alitas.mp4",
+    file: "11-produccion-audiovisual/nivlita-alitas.mp4",
     badge: "Nuevo - Marketing Comercial",
     desc: "Video promocional desarrollado para destacar la identidad y oferta de la empresa Nivlita Alitas.",
     tags: ["Marketing", "Restaurantes", "Promoción"]
   },
   {
     title: "Evento Red de Convergencia Juvenil",
-    file: "carpeta temporal de nuevos archivos sin compresion/video promocional de evento organizasciones consejo noruego para refujiados y red de convergencia juvenil.mp4",
+    file: "11-produccion-audiovisual/consejo-noruego-red-convergencia.mp4",
     badge: "Nuevo - Evento Comunitario",
     desc: "Cobertura promocional para un evento organizado junto al Consejo Noruego para Refugiados y la Red de Convergencia Juvenil.",
     tags: ["Comunidad", "Evento", "Convergencia Juvenil"]
   },
   {
     title: "Animación de Graduación Chevez",
-    file: "carpeta temporal de nuevos archivos sin compresion/animacion solositada por el eduardo hernandez chevez para su evento de graduacion.mp4",
+    file: "11-produccion-audiovisual/animacion-graduacion-eduardo-chevez.mp4",
     badge: "Nuevo - Animación",
     desc: "Animación solicitada para la celebración de graduación del CEMG Eduardo Hernández Chevez.",
     tags: ["Animación", "Graduación", "CapCut"]
+  },
+  {
+    title: "Promoción Iron Phones",
+    file: "11-produccion-audiovisual/iron_phones_promo_v4_continuo.mp4",
+    badge: "Nuevo - Marketing Comercial",
+    desc: "Video promocional continuo producido para Iron Phones, destacando sus productos y propuesta comercial.",
+    tags: ["Marketing", "Comercial", "Producción Propia"]
   }
 ];
 
